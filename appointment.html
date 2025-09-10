@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Hub</title>
+    <link rel="stylesheet" href="appointment.css">
+</head>
+<body>
+          <!-- Top bar -->
+  <div class="top-bar">
+    <p>🕒 Monday - Saturday, 8AM to 10PM</p>
+    <p>📞 Call us now 0123456789</p>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">💉 MediCare Hub 🩺</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="appointment.html" class="btn">Make an Appointment</a>
+    </nav>
+  </header>
+
+   <section class="appointment-section">
+    <!-- Left Text Section -->
+    <div class="appointment-text">
+      <h4>Appointment</h4>
+      <h2>Make an Appointment for Your Family</h2>
+      <p>
+        We provide trusted healthcare services with experienced doctors and modern 
+        facilities. Book your appointment today and ensure the best care for your loved ones.
+      </p>
+      <div class="buttons">
+        <button class="btn-dark">Find Doctor</button>
+        <button class="btn-outline">Read More</button>
+      </div>
+    </div>
+
+    <!-- Right Form Section -->
+    <div class="appointment-form">
+      <h3>Book an Appointment</h3>
+      <form>
+        <select required>
+          <option>Choose Department</option>
+          <option>Cardiology</option>
+          <option>Pediatrics</option>
+          <option>Orthopedics</option>
+          <option>General Medicine</option>
+        </select>
+
+        <select required>
+          <option>Select Doctor</option>
+          <option>Dr. John Smith</option>
+          <option>Dr. Sarah Johnson</option>
+          <option>Dr. Emily Davis</option>
+        </select>
+
+        <input type="email" placeholder="Your Email" required>
+        <input type="time" required>
+
+        <button type="submit">Make an Appointment</button>
+      </form>
+    </div>
+  </section>
+
+    <!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Company Info -->
+    <div class="footer-col">
+      <h3>MediCare Hub</h3>
+      <p>45/7 Green Road<br>Dhaka, Bangladesh</p>
+      <p><strong>Phone:</strong> 0123456789<br>
+         <strong>Email:</strong> info@medicarehub.com</p>
+      
+    </div>
+
+    <!-- Useful Links -->
+    <div class="footer-col">
+      <h4>Useful Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Our Services -->
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#">Medical Consultation</a></li>
+        <li><a href="#">Emergency Care</a></li>
+        <li><a href="#">Surgery Support</a></li>
+        <li><a href="#">Pharmacy</a></li>
+        <li><a href="#">Health Checkup</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-col">
+      <h4>Join Our Newsletter</h4>
+      <p>Subscribe to receive the latest health tips and updates.</p>
+      <form class="newsletter">
+        <input type="email" placeholder="Your Email Address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <strong>MediCare Hub</strong>. All Rights Reserved</p>
+    
+  </div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // department -> doctors mapping
+  const doctorsByDept = {
+    'Cardiology': ['Dr. John Smith', 'Dr. Daniel Lee'],
+    'Pediatrics': ['Dr. Sarah Johnson', 'Dr. Maria Gomez'],
+    'Orthopedics': ['Dr. Emily Davis', 'Dr. Ahmed Khan'],
+    'General Medicine': ['Dr. Anita Roy', 'Dr. Michael Brown']
+  };
+
+  const form = document.querySelector('.appointment-form form');
+  const deptSelect = form.querySelector('select:nth-of-type(1)');
+  const docSelect = form.querySelector('select:nth-of-type(2)');
+  const emailInput = form.querySelector('input[type="email"]');
+  const timeInput = form.querySelector('input[type="time"]');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  // Create or get a small message container
+  let msg = document.querySelector('.appointment-message');
+  if (!msg) {
+    msg = document.createElement('div');
+    msg.className = 'appointment-message';
+    msg.style.marginTop = '12px';
+    form.appendChild(msg);
+  }
+
+  // Populate doctors when department changes
+  function populateDoctors(dept) {
+    // clear existing options
+    docSelect.innerHTML = '';
+    const placeholder = document.createElement('option');
+    placeholder.textContent = 'Select Doctor';
+    placeholder.value = '';
+    docSelect.appendChild(placeholder);
+
+    if (!dept || !doctorsByDept[dept]) return;
+
+    doctorsByDept[dept].forEach(function (name) {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      docSelect.appendChild(opt);
+    });
+  }
+
+  // initial population (in case user reloads with selection)
+  populateDoctors(deptSelect.value);
+
+  deptSelect.addEventListener('change', function () {
+    populateDoctors(this.value);
+  });
+
+  // simple email regex (not exhaustive)
+  function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  // check time is within business hours (08:00 - 18:00)
+  function withinBusinessHours(timeStr) {
+    if (!timeStr) return false;
+    // timeStr like "14:30"
+    const [h, m] = timeStr.split(':').map(Number);
+    const minutes = h * 60 + m;
+    const start = 8 * 60;   // 08:00
+    const end = 18 * 60;    // 18:00
+    return minutes >= start && minutes <= end;
+  }
+
+  // show message (type: 'ok' or 'error')
+  function showMessage(text, type = 'ok') {
+    msg.textContent = text;
+    msg.style.color = type === 'ok' ? '#065f46' : '#b91c1c';
+    msg.style.background = type === 'ok' ? '#d1fae5' : '#fee2e2';
+    msg.style.padding = '8px';
+    msg.style.borderRadius = '6px';
+  }
+
+  // store appointment to localStorage
+  function saveAppointment(data) {
+    const key = 'appointments';
+    const existing = JSON.parse(localStorage.getItem(key) || '[]');
+    existing.push(data);
+    localStorage.setItem(key, JSON.stringify(existing));
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+
+    const dept = deptSelect.value;
+    const doctor = docSelect.value;
+    const email = emailInput.value.trim();
+    const time = timeInput.value;
+
+    // Basic validations
+    if (!dept || dept === 'Choose Department') {
+      showMessage('Please choose a department.', 'error');
+      deptSelect.focus();
+      return;
+    }
+    if (!doctor || doctor === 'Select Doctor') {
+      showMessage('Please select a doctor.', 'error');
+      docSelect.focus();
+      return;
+    }
+    if (!email || !validEmail(email)) {
+      showMessage('Please enter a valid email address.', 'error');
+      emailInput.focus();
+      return;
+    }
+    if (!time) {
+      showMessage('Please choose a time for your appointment.', 'error');
+      timeInput.focus();
+      return;
+    }
+    if (!withinBusinessHours(time)) {
+      showMessage('Please choose a time between 08:00 and 18:00.', 'error');
+      timeInput.focus();
+      return;
+    }
+
+    // Disable button to prevent double submit
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Booking...';
+
+    // Prepare data
+    const appointment = {
+      id: 'apt-' + Date.now(),
+      department: dept,
+      doctor: doctor,
+      email: email,
+      time: time,
+      createdAt: new Date().toISOString()
+    };
+
+    // Simulate saving (here localStorage). Replace with AJAX/fetch if you have a backend.
+    try {
+      saveAppointment(appointment);
+      showMessage('Appointment booked successfully! — ' + doctor + ' at ' + time, 'ok');
+      form.reset();
+      // reset doctor list to placeholder
+      docSelect.innerHTML = '<option>Select Doctor</option>';
+    } catch (err) {
+      console.error(err);
+      showMessage('An error occurred while saving. Try again.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Make an Appointment';
+    }
+  });
+
+  // Optional: expose a helper to view saved appointments in console
+  window.__viewAppointments = function () {
+    const list = JSON.parse(localStorage.getItem('appointments') || '[]');
+    console.table(list);
+    return list;
+  };
+});
+</script>
+
+
+</body>
+</html>
